@@ -1,6 +1,6 @@
 :root {
   --bg: #fafafa;
-  --surface: #ffffff;
+  --surface: #fcfcfd;
   --surface-subtle: #f3f4f6;
   --ink: #111827;
   --muted: #4b5563;
@@ -373,7 +373,7 @@ code {
 .btn-primary {
   border: 1px solid var(--accent);
   background: var(--accent);
-  color: #ffffff;
+  color: #fcfcfd;
 }
 
 .btn-primary:hover {
