@@ -3,53 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Spis projektów · kripusek.top</title>
+    <title>spis.kripusek.top</title>
     <meta
       name="description"
-      content="Spis projektów kripusek.top — aplikacje mobilne, narzędzia webowe, gry i archiwum."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap&subset=latin,latin-ext"
-      rel="stylesheet"
+      content="Spis projektów kripusek.top — aplikacje, narzędzia webowe, gry i archiwum."
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <header class="site-header" id="top">
-      <div class="container header-inner">
-        <a class="brand" href="#top">spis.kripusek.top</a>
-        <nav class="top-links" aria-label="Nawigacja">
-          <a href="https://kripusek.top" target="_blank" rel="noopener">kripusek.top</a>
-          <a href="https://github.com/kripusek" target="_blank" rel="noopener">GitHub</a>
-          <button class="theme-btn" id="themeToggle" type="button">Ciemny</button>
-        </nav>
-      </div>
-    </header>
-
-    <main class="container main-content">
-      <div class="page-head">
-        <div>
-          <h1 class="page-title">Spis projektów</h1>
-          <p class="page-sub">Katalog repozytoriów i narzędzi w <code>projects/</code>.</p>
+    <main class="wrap">
+      <header class="masthead" id="top">
+        <div class="masthead-row">
+          <h1 class="site-title"><a href="#top">spis.kripusek.top</a></h1>
+          <nav class="masthead-nav" aria-label="Nawigacja">
+            <a href="https://kripusek.top" target="_blank" rel="noopener">kripusek.top</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href="https://github.com/kripusek" target="_blank" rel="noopener">github</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <button class="text-btn" id="themeToggle" type="button">ciemny</button>
+          </nav>
         </div>
-        <span class="count-readout" aria-live="polite">
-          <span id="visibleCount">0</span>/<span id="totalCount">0</span>
-        </span>
-      </div>
+        <p class="site-intro">
+          Katalog moich projektów zebranych w <code>projects/</code> — od aplikacji na Androida po drobne narzędzia i archiwum.
+        </p>
+      </header>
 
-      <div class="controls-bar">
-        <div class="search-wrap">
-          <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6" />
-            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-          </svg>
+      <section class="controls" aria-label="Filtrowanie">
+        <div class="search-row">
           <label class="sr-only" for="searchInput">Szukaj projektu, stosu lub ścieżki</label>
           <input
             id="searchInput"
             type="text"
-            placeholder="Szukaj projektu..."
+            placeholder="szukaj projektu..."
             autocomplete="off"
           />
           <button
@@ -60,44 +45,53 @@
           >
             ×
           </button>
-          <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+          <span class="count-readout" aria-live="polite">
+            <span id="visibleCount">0</span>/<span id="totalCount">0</span>
+          </span>
         </div>
 
-        <nav class="tab-bar" aria-label="Kategorie projektów">
-          <button class="tab-btn is-active" type="button" data-category="all" aria-pressed="true">Wszystkie</button>
-          <button class="tab-btn" type="button" data-category="mobile" aria-pressed="false">Mobile</button>
-          <button class="tab-btn" type="button" data-category="web" aria-pressed="false">Web i boty</button>
-          <button class="tab-btn" type="button" data-category="games" aria-pressed="false">Gry i narzędzia</button>
-          <button class="tab-btn" type="button" data-category="archive" aria-pressed="false">Archiwum</button>
+        <nav class="filter-links" aria-label="Kategorie projektów">
+          <button class="tab-btn is-active" type="button" data-category="all" aria-pressed="true">wszystkie</button>
+          <span class="sep" aria-hidden="true">/</span>
+          <button class="tab-btn" type="button" data-category="mobile" aria-pressed="false">mobile</button>
+          <span class="sep" aria-hidden="true">/</span>
+          <button class="tab-btn" type="button" data-category="web" aria-pressed="false">web i boty</button>
+          <span class="sep" aria-hidden="true">/</span>
+          <button class="tab-btn" type="button" data-category="games" aria-pressed="false">gry i narzędzia</button>
+          <span class="sep" aria-hidden="true">/</span>
+          <button class="tab-btn" type="button" data-category="archive" aria-pressed="false">archiwum</button>
         </nav>
-      </div>
+      </section>
+
+      <hr class="rule" />
 
       <section aria-label="Lista projektów">
         <ul class="project-list" id="projectList"></ul>
         <div class="empty-state is-hidden" id="emptyState">
-          <p class="empty-title">Brak projektów pasujących do filtra.</p>
+          <p class="empty-title">Brak wpisów pasujących do filtra.</p>
           <button class="btn-secondary" id="resetFiltersBtn" type="button">Pokaż wszystkie</button>
         </div>
       </section>
 
       <section class="private-section is-hidden" id="privateSection" aria-labelledby="privateHeading">
+        <hr class="rule" />
         <div class="private-head">
           <div>
             <h2 class="private-title" id="privateHeading" tabindex="-1">Ukryte projekty</h2>
-            <p class="private-sub">Sesja lokalna w pamięci przeglądarki.</p>
+            <p class="private-sub">Odszyfrowano lokalnie w pamięci przeglądarki.</p>
           </div>
-          <button class="btn-secondary" id="lockVaultBtn" type="button">Zablokuj</button>
+          <button class="text-btn" id="lockVaultBtn" type="button">zablokuj</button>
         </div>
         <ul class="project-list" id="privateList"></ul>
       </section>
-    </main>
 
-    <footer class="site-footer">
-      <div class="container footer-inner">
+      <hr class="rule" />
+
+      <footer class="site-footer">
         <span>kripusek.top</span>
-        <button class="footer-admin-btn" id="vaultToggleBtn" type="button">Admin</button>
-      </div>
-    </footer>
+        <button class="text-btn" id="vaultToggleBtn" type="button">admin</button>
+      </footer>
+    </main>
 
     <dialog id="vaultDialog" closedby="any" aria-labelledby="vaultTitle">
       <form class="dialog-card" id="vaultForm" method="dialog">

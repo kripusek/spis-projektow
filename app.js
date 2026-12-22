@@ -197,7 +197,7 @@ function initTheme() {
   const apply = (next) => {
     document.documentElement.setAttribute('data-theme', next);
     localStorage.setItem('spis_theme', next);
-    el.themeToggle.textContent = next === 'dark' ? 'Jasny' : 'Ciemny';
+    el.themeToggle.textContent = next === 'dark' ? 'jasny' : 'ciemny';
     el.themeToggle.setAttribute('aria-pressed', String(next === 'dark'));
   };
   apply(saved || preferred);
@@ -275,13 +275,13 @@ function renderPrivateProjects() {
   if (!state.unlockedPrivate) {
     el.privateSection.classList.add('is-hidden');
     el.privateList.replaceChildren();
-    el.vaultToggleBtn.textContent = 'Admin';
+    el.vaultToggleBtn.textContent = 'admin';
     return;
   }
 
   el.privateSection.classList.remove('is-hidden');
   el.privateList.replaceChildren(...state.unlockedPrivate.map((p) => createProjectItem(p, true)));
-  el.vaultToggleBtn.textContent = 'Panel admina';
+  el.vaultToggleBtn.textContent = 'panel admina';
 }
 
 function b64ToBytes(b64) {
