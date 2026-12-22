@@ -60,18 +60,6 @@ const PUBLIC_PROJECTS = [
       'Główna strona nawigacyjna domeny kripusek.top zbierająca linki do sprzętu, oprogramowania, bloga i notatek.'
   },
   {
-    id: 'supoclip',
-    name: 'SupoClip',
-    category: 'web',
-    status: 'Aktywny',
-    isArchive: false,
-    folder: 'projects/supoclip',
-    stack: ['Python', 'Web', 'AI Video'],
-    url: 'https://www.supoclip.com',
-    description:
-      'Otwartoźródłowe narzędzie do automatycznego cięcia krótkich klipów wideo bez znaków wodnych, gotowe do self-hostingu.'
-  },
-  {
     id: 'anti-slop-ui',
     name: 'Anti-Slop UI Guardrails',
     category: 'web',
