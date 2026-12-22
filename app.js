@@ -170,8 +170,7 @@ const state = {
 const el = {
   searchInput: document.getElementById('searchInput'),
   searchClear: document.getElementById('searchClear'),
-  projectRows: document.getElementById('projectRows'),
-  projectTable: document.getElementById('projectTable'),
+  projectList: document.getElementById('projectList'),
   emptyState: document.getElementById('emptyState'),
   resetFiltersBtn: document.getElementById('resetFiltersBtn'),
   visibleCount: document.getElementById('visibleCount'),
@@ -187,48 +186,34 @@ const el = {
   vaultSubmitBtn: document.getElementById('vaultSubmitBtn'),
   privateSection: document.getElementById('privateSection'),
   privateHeading: document.getElementById('privateHeading'),
-  privateRows: document.getElementById('privateRows'),
+  privateList: document.getElementById('privateList'),
   lockVaultBtn: document.getElementById('lockVaultBtn')
 };
 
-function createProjectRow(project, isPrivate = false) {
-  const tr = document.createElement('tr');
+function createProjectItem(project, isPrivate = false) {
+  const li = document.createElement('li');
+  li.className = 'project-item';
 
-  const tdName = document.createElement('td');
-  tdName.className = 'col-name';
-  const nameEl = document.createElement('span');
-  nameEl.className = 'proj-name';
-  nameEl.textContent = project.name;
-  tdName.appendChild(nameEl);
+  const top = document.createElement('div');
+  top.className = 'item-top';
+
+  const title = document.createElement('h2');
+  title.className = 'item-title';
 
   if (project.url) {
     const link = document.createElement('a');
-    link.className = 'proj-link';
+    link.className = 'item-link';
     link.href = project.url;
     link.target = '_blank';
     link.rel = 'noopener';
-    link.textContent = '[otwórz ↗]';
-    tdName.appendChild(link);
+    link.textContent = project.name;
+    title.appendChild(link);
+  } else {
+    title.textContent = project.name;
   }
 
-  const tdDesc = document.createElement('td');
-  tdDesc.className = 'col-desc';
-  tdDesc.textContent = project.description;
-
-  const tdTech = document.createElement('td');
-  tdTech.className = 'col-tech';
-  const pathEl = document.createElement('span');
-  pathEl.className = 'proj-path';
-  pathEl.textContent = project.folder;
-  const stackEl = document.createElement('span');
-  stackEl.className = 'proj-stack';
-  stackEl.textContent = project.stack.join(' · ');
-  tdTech.append(pathEl, stackEl);
-
-  const tdStatus = document.createElement('td');
-  tdStatus.className = 'col-status';
-  const wrap = document.createElement('span');
-  wrap.className = 'status-wrap';
+  const status = document.createElement('span');
+  status.className = 'item-status';
   const dot = document.createElement('span');
   dot.className = isPrivate
     ? 'status-dot is-private'
@@ -236,11 +221,20 @@ function createProjectRow(project, isPrivate = false) {
       ? 'status-dot is-archive'
       : 'status-dot';
   dot.setAttribute('aria-hidden', 'true');
-  wrap.append(dot, document.createTextNode(project.status));
-  tdStatus.appendChild(wrap);
+  status.append(dot, document.createTextNode(project.status));
 
-  tr.append(tdName, tdDesc, tdTech, tdStatus);
-  return tr;
+  top.append(title, status);
+
+  const desc = document.createElement('p');
+  desc.className = 'item-desc';
+  desc.textContent = project.description;
+
+  const meta = document.createElement('div');
+  meta.className = 'item-meta';
+  meta.textContent = `${project.folder}  ·  ${project.stack.join(' · ')}`;
+
+  li.append(top, desc, meta);
+  return li;
 }
 
 function renderPublicProjects() {
@@ -256,21 +250,20 @@ function renderPublicProjects() {
   el.totalCount.textContent = String(PUBLIC_PROJECTS.length);
   el.visibleCount.textContent = String(filtered.length);
 
-  el.projectRows.replaceChildren(...filtered.map((p) => createProjectRow(p, false)));
-  el.projectTable.classList.toggle('is-hidden', filtered.length === 0);
+  el.projectList.replaceChildren(...filtered.map((p) => createProjectItem(p, false)));
   el.emptyState.classList.toggle('is-hidden', filtered.length > 0);
 }
 
 function renderPrivateProjects() {
   if (!state.unlockedPrivate) {
     el.privateSection.classList.add('is-hidden');
-    el.privateRows.replaceChildren();
+    el.privateList.replaceChildren();
     el.vaultToggleBtn.textContent = 'Admin';
     return;
   }
 
   el.privateSection.classList.remove('is-hidden');
-  el.privateRows.replaceChildren(...state.unlockedPrivate.map((p) => createProjectRow(p, true)));
+  el.privateList.replaceChildren(...state.unlockedPrivate.map((p) => createProjectItem(p, true)));
   el.vaultToggleBtn.textContent = 'Panel admina';
 }
 

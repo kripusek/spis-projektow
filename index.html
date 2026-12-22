@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>spis.kripusek.top</title>
+    <title>Spis projektów · kripusek.top</title>
     <meta
       name="description"
       content="Spis projektów kripusek.top — aplikacje mobilne, narzędzia webowe, gry i archiwum."
@@ -11,112 +11,92 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap&subset=latin,latin-ext"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap&subset=latin,latin-ext"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="page">
-      <header class="site-header" id="top">
-        <div class="header-top">
-          <a class="logo-box" href="#top">spis.kripusek.top</a>
-          <div class="header-links">
-            <a class="nav-link" href="https://kripusek.top" target="_blank" rel="noopener">[kripusek.top ↗]</a>
-            <a class="nav-link" href="https://github.com/kripusek" target="_blank" rel="noopener">[github ↗]</a>
-          </div>
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a class="brand" href="#top">spis.kripusek.top</a>
+        <nav class="top-links" aria-label="Nawigacja">
+          <a href="https://kripusek.top" target="_blank" rel="noopener">kripusek.top</a>
+          <a href="https://github.com/kripusek" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Spis projektów</h1>
+          <p class="page-sub">Katalog repozytoriów i narzędzi w <code>projects/</code>.</p>
         </div>
+        <span class="count-readout" aria-live="polite">
+          <span id="visibleCount">0</span>/<span id="totalCount">0</span>
+        </span>
+      </div>
 
-        <div class="toolbar">
-          <div class="search-wrap">
-            <label class="sr-only" for="searchInput">Szukaj projektu, stosu lub ścieżki</label>
-            <input
-              id="searchInput"
-              type="text"
-              placeholder="Szukaj projektu..."
-              autocomplete="off"
-            />
-            <button
-              class="search-clear is-hidden"
-              id="searchClear"
-              type="button"
-              aria-label="Wyczyść wyszukiwanie"
-            >
-              ×
-            </button>
-            <kbd class="kbd-hint" aria-hidden="true">/</kbd>
-          </div>
-
-          <div class="count-readout" aria-live="polite">
-            <span id="visibleCount">0</span>/<span id="totalCount">0</span> pozycji
-          </div>
+      <div class="controls-bar">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6" />
+            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <label class="sr-only" for="searchInput">Szukaj projektu, stosu lub ścieżki</label>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Szukaj projektu..."
+            autocomplete="off"
+          />
+          <button
+            class="search-clear is-hidden"
+            id="searchClear"
+            type="button"
+            aria-label="Wyczyść wyszukiwanie"
+          >
+            ×
+          </button>
+          <kbd class="kbd-hint" aria-hidden="true">/</kbd>
         </div>
 
         <nav class="tab-bar" aria-label="Kategorie projektów">
-          <button class="tab-btn is-active" type="button" data-category="all" aria-pressed="true">[wszystkie]</button>
-          <button class="tab-btn" type="button" data-category="mobile" aria-pressed="false">[mobile]</button>
-          <button class="tab-btn" type="button" data-category="web" aria-pressed="false">[web &amp; boty]</button>
-          <button class="tab-btn" type="button" data-category="games" aria-pressed="false">[gry &amp; narzędzia]</button>
-          <button class="tab-btn" type="button" data-category="archive" aria-pressed="false">[archiwum]</button>
+          <button class="tab-btn is-active" type="button" data-category="all" aria-pressed="true">Wszystkie</button>
+          <button class="tab-btn" type="button" data-category="mobile" aria-pressed="false">Mobile</button>
+          <button class="tab-btn" type="button" data-category="web" aria-pressed="false">Web i boty</button>
+          <button class="tab-btn" type="button" data-category="games" aria-pressed="false">Gry i narzędzia</button>
+          <button class="tab-btn" type="button" data-category="archive" aria-pressed="false">Archiwum</button>
         </nav>
-      </header>
+      </div>
 
-      <main>
-        <section class="ledger-panel" aria-label="Katalog projektów">
-          <div class="panel-head">
-            <h1 class="panel-title">Spis projektów</h1>
-            <span class="panel-sub">katalog roboczy: <code>projects/</code></span>
-          </div>
+      <section aria-label="Lista projektów">
+        <ul class="project-list" id="projectList"></ul>
+        <div class="empty-state is-hidden" id="emptyState">
+          <p class="empty-title">Brak projektów pasujących do filtra.</p>
+          <button class="btn-secondary" id="resetFiltersBtn" type="button">Pokaż wszystkie</button>
+        </div>
+      </section>
 
-          <div class="table-wrap">
-            <table class="ledger-table" id="projectTable">
-              <thead>
-                <tr>
-                  <th scope="col">Projekt</th>
-                  <th scope="col">Opis</th>
-                  <th scope="col">Stos / ścieżka</th>
-                  <th scope="col">Status</th>
-                </tr>
-              </thead>
-              <tbody id="projectRows"></tbody>
-            </table>
+      <section class="private-section is-hidden" id="privateSection" aria-labelledby="privateHeading">
+        <div class="private-head">
+          <div>
+            <h2 class="private-title" id="privateHeading" tabindex="-1">Ukryte projekty</h2>
+            <p class="private-sub">Sesja lokalna w pamięci przeglądarki.</p>
           </div>
+          <button class="btn-secondary" id="lockVaultBtn" type="button">Zablokuj</button>
+        </div>
+        <ul class="project-list" id="privateList"></ul>
+      </section>
+    </main>
 
-          <div class="empty-state is-hidden" id="emptyState">
-            <p class="empty-title">Brak wpisów pasujących do filtra.</p>
-            <button class="btn-reset" id="resetFiltersBtn" type="button">Pokaż wszystkie</button>
-          </div>
-        </section>
-
-        <section class="ledger-panel private-panel is-hidden" id="privateSection" aria-labelledby="privateHeading">
-          <div class="panel-head">
-            <div>
-              <h2 class="panel-title" id="privateHeading" tabindex="-1">Ukryte projekty</h2>
-              <span class="panel-sub">Admin · sesja lokalna w pamięci przeglądarki</span>
-            </div>
-            <button class="btn-reset" id="lockVaultBtn" type="button">Zablokuj</button>
-          </div>
-          <div class="table-wrap">
-            <table class="ledger-table">
-              <thead>
-                <tr>
-                  <th scope="col">Projekt</th>
-                  <th scope="col">Opis</th>
-                  <th scope="col">Stos / ścieżka</th>
-                  <th scope="col">Status</th>
-                </tr>
-              </thead>
-              <tbody id="privateRows"></tbody>
-            </table>
-          </div>
-        </section>
-      </main>
-
-      <footer class="site-footer">
-        <span>kripusek.top · spis projektów</span>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>kripusek.top</span>
         <button class="footer-admin-btn" id="vaultToggleBtn" type="button">Admin</button>
-      </footer>
-    </div>
+      </div>
+    </footer>
 
     <dialog id="vaultDialog" closedby="any" aria-labelledby="vaultTitle">
       <form class="dialog-card" id="vaultForm" method="dialog">
@@ -131,9 +111,7 @@
             ×
           </button>
         </div>
-        <p class="dialog-desc">
-          Wpisz hasło administratora, aby uzyskać dostęp do ukrytych zasobów.
-        </p>
+        <p class="dialog-desc">Wpisz hasło administratora, aby uzyskać dostęp do ukrytych zasobów.</p>
         <div class="field-group">
           <label class="field-label" for="vaultPassword">Hasło</label>
           <input
@@ -148,8 +126,8 @@
           <p class="field-error" id="vaultError" aria-live="polite"></p>
         </div>
         <div class="dialog-actions">
-          <button class="btn-reset" id="vaultCancelBtn" type="button">Anuluj</button>
-          <button class="btn-submit" id="vaultSubmitBtn" type="submit">Odblokuj</button>
+          <button class="btn-secondary" id="vaultCancelBtn" type="button">Anuluj</button>
+          <button class="btn-primary" id="vaultSubmitBtn" type="submit">Odblokuj</button>
         </div>
       </form>
     </dialog>
