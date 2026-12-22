@@ -93,17 +93,6 @@ const PUBLIC_PROJECTS = [
       'Starsza witryna kripusek.pl z sekcją kontakt, listą plików i archiwalnymi materiałami.'
   },
   {
-    id: 'tlj2',
-    name: 'tlj2',
-    category: 'games',
-    status: 'W trakcie',
-    isArchive: false,
-    folder: 'projects/tlj2',
-    stack: ['Lua', 'LÖVE2D', 'Tiled'],
-    description:
-      'Gra 2D w silniku LÖVE2D z własnymi mapami, sprite’ami i bibliotekami pomocniczymi.'
-  },
-  {
     id: 'cs2server',
     name: 'CS2 Server & Autoexec',
     category: 'games',
@@ -113,39 +102,6 @@ const PUBLIC_PROJECTS = [
     stack: ['Source 2 CFG', 'CS2'],
     description:
       'Konfiguracje serwera Counter-Strike 2 (common.cfg, cs2server.cfg, _default.cfg) i ustawienia optymalizacyjne.'
-  },
-  {
-    id: 'portal2-src',
-    name: 'Portal 2 Source Code',
-    category: 'games',
-    status: 'Archiwum',
-    isArchive: true,
-    folder: 'projects/portal2-src',
-    stack: ['C++', 'Source Engine'],
-    description:
-      'Lokalna kopia kodu źródłowego Portal 2 do analizy i eksperymentów z silnikiem Source.'
-  },
-  {
-    id: 'npcplugin',
-    name: 'NPCPlugin & plugin-npc',
-    category: 'archive',
-    status: 'Archiwum',
-    isArchive: true,
-    folder: 'projects/idea/npcplugin',
-    stack: ['Java', 'Gradle', 'Minecraft'],
-    description:
-      'Wtyczki serwerowe do Minecrafta pisane w IntelliJ IDEA do obsługi postaci niezależnych (NPC).'
-  },
-  {
-    id: 'pycharm-projects',
-    name: 'Skrypty PyCharm (4 projekty)',
-    category: 'archive',
-    status: 'Archiwum',
-    isArchive: true,
-    folder: 'projects/pycharm/',
-    stack: ['Python', 'PyCharm'],
-    description:
-      'Cztery mniejsze eksperymenty w Pythonie (gminiapikey, pythonProject, pythonProject1 z labiryntem i logo DVD, pythonProject2).'
   }
 ];
 
