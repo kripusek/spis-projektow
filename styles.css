@@ -14,6 +14,20 @@
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
+[data-theme="dark"] {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-subtle: #21262d;
+  --ink: #f0f6fc;
+  --muted: #8b949e;
+  --border: #30363d;
+  --control-border: #6e7681;
+  --accent: #58a6ff;
+  --accent-hover: #79c0ff;
+  --green: #4ade80;
+  --rose: #f472b6;
+}
+
 *,
 *::before,
 *::after {
@@ -98,6 +112,24 @@ code {
 
 .top-links a:hover {
   color: var(--ink);
+}
+
+.theme-btn {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--control-border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.theme-btn:hover {
+  background: var(--surface-subtle);
 }
 
 /* Main */
@@ -393,6 +425,7 @@ code {
 
 .brand:focus-visible,
 .top-links a:focus-visible,
+.theme-btn:focus-visible,
 .tab-btn:focus-visible,
 .item-link:focus-visible,
 .search-clear:focus-visible,

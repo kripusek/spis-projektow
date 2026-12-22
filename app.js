@@ -187,8 +187,25 @@ const el = {
   privateSection: document.getElementById('privateSection'),
   privateHeading: document.getElementById('privateHeading'),
   privateList: document.getElementById('privateList'),
-  lockVaultBtn: document.getElementById('lockVaultBtn')
+  lockVaultBtn: document.getElementById('lockVaultBtn'),
+  themeToggle: document.getElementById('themeToggle')
 };
+
+function initTheme() {
+  const saved = localStorage.getItem('spis_theme');
+  const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  const apply = (next) => {
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('spis_theme', next);
+    el.themeToggle.textContent = next === 'dark' ? 'Jasny' : 'Ciemny';
+    el.themeToggle.setAttribute('aria-pressed', String(next === 'dark'));
+  };
+  apply(saved || preferred);
+  el.themeToggle.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    apply(current === 'dark' ? 'light' : 'dark');
+  });
+}
 
 function createProjectItem(project, isPrivate = false) {
   const li = document.createElement('li');
@@ -431,5 +448,6 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
   });
 }
 
+initTheme();
 renderPublicProjects();
 renderPrivateProjects();
